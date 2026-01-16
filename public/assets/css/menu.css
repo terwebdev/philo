@@ -1,0 +1,107 @@
+::selection {
+    background-color: #e8ffff;
+    color: #034EA2;
+}
+
+/* Navigation Bar*/
+
+nav.mm {
+    padding: 1.5rem 0rem 0rem 1rem;
+    color: #034EA2;
+    position: absolute;
+    top: 3rem;
+    left: 0;
+}
+
+.checkbtn{
+    font-size: 2rem;
+    color: #034EA2;
+    cursor: pointer;
+}
+
+.sub-child-menu {
+
+    padding-left: 20px;
+}
+
+
+.checkbtn span{
+    font-size: 1rem;
+}
+
+#check{
+    display: none;
+}
+
+#check:checked ~ .nav-mobile{display: block;}
+
+.nav-mobile {
+    display: none;
+    position: absolute;
+    top: 4.5rem;
+    left: 0;
+    overflow: hidden;
+    background: #034EA2;
+    z-index: 1;
+    width: 1000px;
+}
+
+.nav-mobile a {
+    color: #fff;
+    padding: 1rem 1.5rem;
+    display: block;
+}
+
+/* hr {
+    background-color: #393e46;
+    padding: 1px;
+    border: none;
+} */
+
+/* Tutorial */
+
+.tutorial {
+    padding: 0 5rem;
+    font-size: 2rem;
+    text-align: justify;
+}
+
+.tutorial-head {
+    text-align: center;
+    margin: 2rem 0 1rem;
+}
+
+.tutorial p {
+    margin: 1rem 0 4rem;
+}
+
+.tutorial h1 {
+    font-weight: 600;
+}
+
+@media screen and (min-width: 1680px) {
+   
+    #pageReport {
+        max-width: 1600px;
+        margin: 0 auto;
+    }
+
+  }
+
+/* Media Query Breakpoints */
+
+/* @media only screen and (max-width:992px) {
+
+    .banner-text h1 {font-size: 1.5rem;}
+
+    nav {padding: 5rem 0;}
+    .checkbtn{display: block; font-size: 5rem; position: absolute; top: 30px; left: 40px;}
+    .nav-mobile { top:10rem; width: 100%;}
+    .nav-mobile a { font-size: 2rem; padding: 2rem 3rem;}
+
+    .tutorial{font-size: 1.5rem;}
+} */
+
+
+
+

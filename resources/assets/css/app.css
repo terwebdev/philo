@@ -1,0 +1,12 @@
+@font-face {
+  font-family: 'db_ozone';
+  src: url('/fonts/DB-Ozone-X.woff2') format('woff2');
+  font-weight: normal;
+  font-style: normal;
+}
+
+body {
+  font-family: 'db_ozone', sans-serif;
+  background-color: #f9f9f9;
+  color: #333;
+}

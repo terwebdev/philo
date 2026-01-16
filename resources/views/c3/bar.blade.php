@@ -1,0 +1,254 @@
+<?php
+$id = uniqid('chart');
+?>
+<style>
+#<?php echo $id;?> .c3-axis-y text 
+{
+  /* change the size of the fonts */
+  /* font-size: 12px  !important; */ 
+  
+    font-size: calc(4px + 0.5vw); 
+    font-family: 'Chakra Petch', sans-serif;
+}
+
+#<?php echo $id;?> .c3-axis-x text 
+{
+  /* change the size of the fonts */
+  /* font-size: 12px  !important; */ 
+  
+    font-size: calc(8px + 0.5vw);
+    font-family: 'Chakra Petch', sans-serif;
+}
+
+#<?php echo $id;?> .c3-tooltip th {
+  /* for the header */
+  font-family: 'Chakra Petch', sans-serif;
+  color: black !important;
+  background-color:white; 
+}
+
+#<?php echo $id;?> .c3-tooltip td.name {
+  /* for the title cells */
+  font-family: 'Chakra Petch', sans-serif;
+  color: black !important;
+}
+
+#<?php echo $id;?> .c3-tooltip td.value {
+  /* for the value cells */
+  font-family: 'Chakra Petch', sans-serif;
+  color: green !important;
+}
+
+#<?php echo $id;?> .c3-legend-item {
+ /* for the size of legend */
+/*  font-size: 14px !important;  */
+	font-family: 'Chakra Petch', sans-serif!important; 
+}
+
+.c3 svg {
+	/*annotation */
+ 	/*font-size: 10pt;*/
+	font-family: 'Chakra Petch', sans-serif; 	
+} 
+
+ .c3 text {
+/* 	fill: black !important; */
+/* 	font-weight: bold; */
+/*  text-shadow: -0.25px 0 black, 0 0.25px black, 0.25px 0 black, 0 -0.25px black; */
+	font-family: 'Chakra Petch', sans-serif;
+}
+
+#<?php echo $id;?> .c3-chart-texts .c3-text-0 {
+	font-family: 'Chakra Petch', sans-serif;
+	font-size: calc(8px + 0.25vw)!important; 
+	fill: black !important;
+}
+/* change annotation color */
+#<?php echo $id;?> .c3-chart-texts .c3-text-1 {
+	font-family: 'Chakra Petch', sans-serif;
+	font-size: calc(8px + 0.25vw)!important; 
+	fill: black !important;
+}
+
+#<?php echo $id;?> .c3-chart-texts .c3-text-2 {
+	font-family: 'Chakra Petch', sans-serif;
+	font-size: calc(8px + 0.25vw)!important; 
+	fill: black !important;
+}
+
+#<?php echo $id;?> .c3-chart-texts .c3-text-3 {
+	font-family: 'Chakra Petch', sans-serif;
+	font-size: calc(8px + 0.25vw)!important; 
+	fill: black !important;
+}
+
+#<?php echo $id;?> .c3-chart-texts .c3-text-4 {
+	font-family: 'Chakra Petch', sans-serif;
+	font-size: calc(8px + 0.25vw)!important; 
+	fill: black !important;
+}
+
+#<?php echo $id;?> .c3-chart-texts .c3-text-5 {
+	font-family: 'Chakra Petch', sans-serif;
+	font-size: calc(8px + 0.25vw)!important; 
+	fill: black !important;
+}
+
+#<?php echo $id;?> .c3-chart-texts .c3-text-6 {
+	font-family: 'Chakra Petch', sans-serif;
+	font-size: calc(8px + 0.25vw)!important; 
+	fill: black !important;
+}
+
+#<?php echo $id;?> .c3-circle {
+/*  r: 5; */
+/*     stroke-width: 2px; */
+/*     stroke: #fff; */
+	font-family: 'Chakra Petch', sans-serif;	
+}
+/* END change annotation color */
+
+
+ 
+</style>
+
+ <?php //dd($data, $categories, $config);?>
+
+<div id="<?php echo $id;?>" style="width: 100%; min-height: 500px;;"></div>
+ 
+<script>
+/* custom legend size / style / margin */
+var runW = 100;
+d3.selectAll("#<?php echo $id;?> .c3-legend-item")
+  .style("font-size","16px")
+  .each(function(d){
+    var node = this,
+        self = d3.select(this);
+    setTimeout(function(){
+      self.selectAll('rect').attr('x', runW);
+      self.select('text').attr('x', runW + 15);
+      runW += node.getBBox().width + 15;
+    }, 100);
+  });
+/* END custom legend */
+
+
+// myObjects = Object.values(deneme);
+// myObjects = Object.keys(deneme).map(itm => deneme[itm]);
+// myObjects = Object.keys(deneme).map(function(itm) { return deneme[itm]; });
+
+
+var allDataset = JSON.parse('<?php echo json_encode($data)?>');
+// var oAllDataset = Object.values(allDataset);
+// Object.values not available in IE
+var oAllDataset = Object.keys(allDataset).map(function(itm) { return allDataset[itm]; });
+
+var aDataset = [];
+for (i = 0; i < oAllDataset.length; i++) {
+	aDataset.push(oAllDataset[i]);
+}
+var color = JSON.parse('<?php echo json_encode($config['color'])?>');
+var allCategoriesNames = JSON.parse('<?php echo json_encode($categories)?>');
+var <?php echo $id;?> = c3.generate({
+	bindto: '#<?php echo $id;?>',
+      data: {
+//     	 labels: true,
+         columns: aDataset, 
+        labels: {
+        	format: {
+//             		government: d3.format('.2f'),              	 
+                    <?php foreach($config['format'] as $key => $value){
+                    	echo "'$key' : d3.format('$value'),";
+                    }?>           
+            }	
+    
+        },
+//         type: 'bar',
+        types: {
+        	<?php 
+        	foreach($config['type'] as $key => $value){
+        		
+        		echo "'$key' : '$value',";
+        	}
+        	?>
+        }
+    },	
+    padding: { 
+        // change position of legends
+        // fix cut off Axis
+    	  bottom: 30,
+    	  left: 200,
+    	  
+    	},
+    legend: {
+//     	position: 'inset',
+		/*position: 'inset',
+		        inset: {
+		        	  anchor: 'top-left',
+		        	  x: 10,
+		        	  y: 0,
+		        	  step: 1
+		        	},*/
+        show: true,
+//         position: 'bottom',
+    },
+     
+    grid: {
+    	x: {
+    	    //show: true
+    	},
+    	y: {
+      	   show: true,
+      	 }
+    	},
+    axis: {
+    	rotated: true,
+        x: {
+            type: 'category',  
+//             categories: ['Policies & Practices', 'Digital Capabilities', 'Public services', 'Smart Back Office Practices', 'Secure and Efficient Infrastructure', 'Smart Technological Practices'],
+   			   categories:allCategoriesNames,
+   			 tick: {
+//    				rotate: 75,
+   			     multiline: false,
+   			     multilineMax: 2,
+   			  	 centered: true,
+   			   },
+   			 label: {
+//    			 text: 'All your...',
+//    			 position: 'outer-center',
+   			   },
+   	        },
+   	     y: {
+   	    	max: 5,
+            min: 0,
+            padding: {top:10, bottom:0 }, //use when min0 
+            tick: {
+	            format: d3.format('.1f'),
+// 	            format: function (d) { return "$" + d; },
+// 	            count: 5,
+
+            },
+   	   	   },  	        
+    },
+    
+    color: {
+        //pattern: ['#1f77b4', '#aec7e8', '#ff7f0e', '#ffbb78', '#2ca02c', '#98df8a', '#d62728', '#ff9896', '#9467bd', '#c5b0d5', '#8c564b', '#c49c94', '#e377c2', '#f7b6d2', '#7f7f7f', '#c7c7c7', '#bcbd22', '#dbdb8d', '#17becf', '#9edae5']
+    	pattern:color
+    },
+    
+ 
+    //Config::get('color.test')
+    bar: {
+        width: {
+            ratio: 0.7 // this makes bar width 50% of length between ticks
+        }
+        // or
+        //width: 100 // this makes bar width 100px
+    },
+     
+});
+
+d3.select('#<?php echo $id;?>').selectAll('text.c3-text').attr('dx', 0).attr('dx', -5);
+ 
+</script>
+ 
