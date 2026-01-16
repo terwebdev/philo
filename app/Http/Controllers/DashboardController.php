@@ -17,69 +17,73 @@ class DashboardController extends Controller
 
     public function __construct(Request $request)
     {
-        $this->objMockup = new Mockup();
+        // $this->objMockup = new Mockup();
         // $this->middleware('auth');
 			 
 	}  
 
     public function mockup()
     {
-        $donutOverall = $this->objMockup->donutOverall();
-        $dataOverAllTarget = $donutOverall['dataTarget'];
-        $dataOverAllSuccess = $donutOverall['dataSuccess'];
+        // $donutOverall = $this->objMockup->donutOverall();
+        // $dataOverAllTarget = $donutOverall['dataTarget'];
+        // $dataOverAllSuccess = $donutOverall['dataSuccess'];
 
-        $groupMain = ThaiPostProgress::where('group_number', 1)
-            ->select('group_name','target','success')
-            ->orderBy('display_number','asc')->get();
+        // $groupMain = ThaiPostProgress::where('group_number', 1)
+        //     ->select('group_name','target','success')
+        //     ->orderBy('display_number','asc')->get();
 
-        $groupRegion10 = $this->getSub1GroupData(10);
+        // $groupRegion10 = $this->getSub1GroupData(10);
 
-        $groupMainTwo = ThaiPostProgress::where('group_number', 2)->select('group_name','target','success')->get();
+        // $groupMainTwo = ThaiPostProgress::where('group_number', 2)->select('group_name','target','success')->get();
 
         $json = Storage::get('menuData.json');
         $menuData = json_decode($json, true);
 
         return view('dashboard.mockup.index',[
-            'donutOverall' => $donutOverall,
-            'dataOverAllTarget' => $dataOverAllTarget,
-            'dataOverAllSuccess' => $dataOverAllSuccess,
-            'groupMain' => $groupMain,
-            'groupMainTwo' => $groupMainTwo,
+            // 'donutOverall' => $donutOverall,
+            // 'dataOverAllTarget' => $dataOverAllTarget,
+            // 'dataOverAllSuccess' => $dataOverAllSuccess,
+            // 'groupMain' => $groupMain,
+            // 'groupMainTwo' => $groupMainTwo,
             'menuData' => $menuData,
-            'groupRegion10' => $groupRegion10
+            // 'groupRegion10' => $groupRegion10
         ]);
 
     }
 
 
-    public function showSubMenu($groupName)
+    public function showSubMenu($region_id,$branch_id,$groupName)
     {
 
         $json = Storage::get('menuData.json');
         $menuData = json_decode($json, true);
-        $dataSubGroupName = $this->getGroupNameOld(trim($groupName));
+        // $dataSubGroupName = $this->getGroupNameOld(trim($groupName));
+
 
         return view('dashboard.mockup.show',[
             'menuData' => $menuData,
+            'region_id' => $region_id,
             'groupName' => $groupName,
-            'dataSubGroupName' => $dataSubGroupName
+            'branch_id' => $branch_id,
+            // 'dataSubGroupName' => $dataSubGroupName
         ]);
     }
 
 
-    public function showSubMenuRefGroup($groupName,$region_id)
+    public function showSubMenuRefGroup($region_id,$branch_id,$groupName)
     {
         
         $json = Storage::get('menuData.json');
         $menuData = json_decode($json, true);
-        $dataSubGroupName = $this->getGroupName(trim($groupName),(int)$region_id);
 
         // $dataSubGroupName = "";
 
         return view('dashboard.mockup.show',[
             'menuData' => $menuData,
+            'region_id' => $region_id,
             'groupName' => $groupName,
-            'dataSubGroupName' => $dataSubGroupName
+            'branch_id' => $branch_id,
+
         ]);
     }
 

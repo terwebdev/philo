@@ -23,8 +23,8 @@ Route::get('/dashboard', 'DashboardController@mockup')->name('dashboard');
 Route::get('/get-submenus/{groupNumber}', 'DashboardController@getSubMenus');
 
 
-Route::get('/dashboard/group/{group_name}', 'DashboardController@showSubMenu')->name('dashboard.group');
-Route::get('/dashboard/group_main/{group_name}/{region_id}', 'DashboardController@showSubMenuRefGroup')->name('dashboard.group_10');
+Route::get('/dashboard/group/{region_id}/{branch_id}/{group_name}', 'DashboardController@showSubMenu')->name('dashboard.group');
+Route::get('/dashboard/group_main/{region_id}/{branch_id}/{group_name}', 'DashboardController@showSubMenuRefGroup')->name('dashboard.group_10');
 
 
 Route::group(['middleware' => ['auth']], function () {
