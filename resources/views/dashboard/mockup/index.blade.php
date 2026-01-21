@@ -1,4 +1,4 @@
-@extends('layouts.main' )
+@extends('layouts.mainNoAuth' )
 
 @section('css')
     <link rel="preconnect" href="https://fonts.googleapis.com">

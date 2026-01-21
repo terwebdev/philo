@@ -33,7 +33,7 @@ Route::group(['middleware' => ['auth']], function () {
     Route::post('/force-reset-update', 'Auth\ForceResetPasswordController@update')->name('password.force.update');
 
     
-    Route::get('/api/chart/4', 'ReportController@getDataChart04');
+    // Route::get('/api/chart/4', 'ReportController@getDataChart04');
 
 });
 
@@ -42,18 +42,27 @@ Route::group(['middleware' => ['auth']], function () {
 
 Route::group(['middleware' => ['auth', 'level:2,3,4,5' , 'force.reset']], function () {
     Route::get('/report', 'ReportController@index')->name('report');
-    // Route::get('/report/level2', 'ReportController@index')->name('page.level2');
-    // Route::get('/report/level3', 'ReportController@index')->name('page.level3');
+    Route::get('/report/branch/{branch_id}', 'ReportController@branch')->name('report.branch');
+    
+    Route::get('/api/chart/2/{branch_id}', 'ReportController@getDataChart02');
+    Route::get('/api/chart/3/{branch_id}', 'ReportController@getDataChart03');
+    Route::get('/api/chart/4/{branch_id}', 'ReportController@getDataChart04');
+    Route::get('/api/chart/5/{branch_id}', 'ReportController@getDataChart05');
+
 });
 
 
-Route::group(['middleware' => ['auth', 'level:4', 'force.reset']], function () {
+Route::group(['middleware' => ['auth', 'level:4,5', 'force.reset']], function () {
     Route::get('/report/level4', 'ReportController@indexLevel4')->name('report.level4');
 });
 
 Route::group(['middleware' => ['auth', 'level:5']], function () {
     Route::get('report/admin', 'AdminReportController@index')->name('admin.users');
     Route::post('/report/admin/{id}/change-password','AdminReportController@changePassword')->name('admin.users.change-password');
+
+    Route::get('report/admin/setuser', 'AdminReportController@updateAllBranches')->name('admin.setuser');
+
 });
+
 
 

@@ -1,19 +1,15 @@
-<!DOCTYPE html>
-<html lang="th">
-<head>
-    <meta charset="UTF-8">
-    <title>User Admin</title>
-    <meta name="viewport" content="width=device-width, initial-scale=1">
-    <meta name="csrf-token" content="{{ csrf_token() }}">
+@extends('layouts.main' )
 
-    <!-- Bootstrap 5 CSS -->
-    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+@section('css')
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link
+        href="https://fonts.googleapis.com/css2?family=Kanit:ital,wght@0,100;0,200;0,300;0,400;0,500;0,600;0,700;0,800;0,900;1,100;1,200;1,300;1,400;1,500;1,600;1,700;1,800;1,900&display=swap"
+        rel="stylesheet">
 
-    <!-- FontAwesome -->
-    <link rel="stylesheet" href="https://use.fontawesome.com/releases/v5.8.2/css/all.css" integrity="sha384-oS3vJWv+0UjzBfQzYUhtDYW+Pj2yciDJxpsK1OYPAYjqT085Qq/1cq5FLXAZQ7Ay" crossorigin="anonymous">
-    <link href="https://maxcdn.bootstrapcdn.com/font-awesome/4.7.0/css/font-awesome.min.css" rel="stylesheet" />
-    
-
+        <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.2/css/all.min.css">
+     
+    <link href="{{ asset('assets/css/report.css') }} " rel="stylesheet">
     <style>
         body {
             background-color: #F4F7FE;
@@ -68,78 +64,147 @@
             padding-right: 40px; /* กันตัวอักษรชนไอคอน */
         }
 
+
+        .card {
+            border: none;
+            border-radius: 12px;
+            box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.1), 0 2px 4px -1px rgba(0, 0, 0, 0.06);
+            margin-top: 1.5rem;
+            margin-bottom: 1.5rem;
+        }
+
+        .dataTables_filter {
+            float: left !important;
+            text-align: left !important;
+            width: auto;
+        }
+
+        .dataTables_filter label {
+            justify-content: flex-start !important;
+        }
+
+        .dataTables_filter input {
+            margin-left: 0 !important; /* เอา margin ซ้ายออก */
+            margin-right: 10px;
+            width: 450px !important; /* ความยาวช่องค้นหา */
+            border-radius: 10px !important;
+            background-color: #ffffff;
+            border: 1px solid #c9c9c9 !important;
+            padding: 10px 15px !important;
+        }
+
+        .dataTables_filter input:focus {
+            width: 450px !important; /* ขยายเมื่อพิมพ์ */
+            border-color: #0d6efd !important;
+        }
+
+        /* ปรับแต่งช่อง Show Rows (Length Menu) */
+        .dataTables_length select {
+            border-radius: 8px !important;
+            padding: 8px 30px 8px 12px !important;
+            border: 1px solid #dee2e6 !important;
+        }
+
+        table.dataTable thead th {
+            background-color: #f1f5f9;
+            text-transform: uppercase;
+            font-size: 1.0rem;
+            letter-spacing: 0.05em;
+            font-weight: 600;
+            border-bottom: 1px solid #e2e8f0 !important;
+            padding: 15px !important;
+            text-align: start;
+            
+        }
+
+        table.dataTable td {
+            padding: 12px 15px !important;
+            vertical-align: middle;
+            text-align: start;
+        }
+
+        /* Custom Pagination */
+        .page-item.active .page-link {
+            background-color: #3b82f6;
+            border-color: #3b82f6;
+        }
+
+        .form-control {
+            padding: 0.6rem 1rem;
+            border-radius: 8px;
+            border: 1px solid #d1d5db;
+            transition: all 0.2s ease-in-out;
+        }
+
+        .form-control:focus {
+            border-color: #10b981; /* สีเขียวตามธีมของคุณ */
+            box-shadow: 0 0 0 4px rgba(16, 185, 129, 0.1);
+        }
+
+        .form-label {
+            font-weight: 600;
+            color: #374151;
+            margin-bottom: 0.5rem;
+            font-size: 0.95rem;
+        }
+
     </style>
-</head>
-<body>
+@endsection
 
-    <nav class="navbar navbar-expand-lg navbar-light bg-white shadow-sm">
-        <div class="container-fluid px-4">
-            <!-- Logo (ซ้าย) -->
-            <a class="navbar-brand d-flex align-items-center" href="#">
-                <img src="{{ asset('images/dashboard-logo.png') }}" style="max-width: 30%">
-            </a>
 
-            <!-- Logout (ขวา) -->
-            <div class="ms-auto">
-                <a class="dropdown-item d-flex align-items-center" href="{{ route('logout') }}" 
-                    onclick="
-                    event.preventDefault();
-                    document.getElementById('logout-form').submit();">
-                    <span>Sign Out</span>
-                    <form id="logout-form" action="{{ route('logout') }}" method="POST" style="display: none;">
-                        {{ csrf_field() }}
-                    </form>
-                </a>
+@section('content')
+
+    <div class="container">
+        <div class="card p-5 text-center">
+            <h4 class="fw-bold pt-1 topic text-start text-md-center">
+                ผลการตอบแบบสำรวจโครงการเสริมสร้างพฤติกรรมบุคลากรสู่วัฒนธรรมที่เป็นเลิศประจำปีบัญชี 2568
+            </h4>
+            <h2 class="mt-3 text-dark fw-bold">Users Management</h2>
+            <div id="successMessage" class="alert alert-success" style="display:none;"></div>
+            <div id="errorMessage" class="alert alert-danger" style="display:none;"></div>
+
+            <div class="mt-3">
+                <div class="table-responsive">
+
+                    <table class="table table-hover align-middle w-100" id="userTable">
+                        <thead>
+                            <tr>
+                                <th>Username</th>
+                                <th>หน่วยงาน</th>
+                                <th style="width: 25%">จัดการ</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            @foreach($info['users'] as $user)
+                                <tr>
+                                    <td>{{ $user->username }}</td>
+                                    <td>
+                                        @if($user->branch) 
+                                            {{ $user->branch->division_name }} 
+                                        @else
+                                            ไม่มีสาขา
+                                        @endif
+                                    </td>
+                                    <td>
+                                        <button type="button" 
+                                                class="btn btn-outline-success btn-sm btn-change-pw"
+                                                data-org="{{ $user->branch->division_name }}" 
+                                                data-id="{{ $user->id }}" 
+                                                data-name="{{ $user->username }}">
+                                            เปลี่ยนรหัสผ่าน
+                                        </button>
+                                    </td>
+                                </tr>
+                            @endforeach
+                        </tbody>
+                    </table>
+
+                </div>
             </div>
         </div>
-    </nav>
-    
-
-    <div class="container py-5 text-center">
-        
-
-        <h4 class="fw-bold pt-1 topic text-start text-md-center">
-            ผลการตอบแบบสำรวจโครงการเสริมสร้างพฤติกรรมบุคลากรสู่วัฒนธรรมที่เป็นเลิศประจำปีบัญชี 2568
-        </h4>
-        
-        <h2 class="mt-3 text-dark fw-bold">Users Admin</h2>
-
-        <div id="successMessage" class="alert alert-success" style="display:none;"></div>
-        <div id="errorMessage" class="alert alert-danger" style="display:none;"></div>
-
-        <div class="d-flex justify-content-center mt-3">
-
-            <table class="table table-bordered w-100">
-                <thead>
-                    <tr>
-                        <th>ID</th>
-                        <th>ชื่อ</th>
-                        <th style="width: 25%">จัดการ</th>
-                    </tr>
-                </thead>
-                <tbody>
-                    @foreach($users as $user)
-                    <tr>
-                        <td>{{ $user->id }}</td>
-                        <td>{{ $user->username }}</td>
-                        
-                        <td>
-                            <button type="button" 
-                                    class="btn btn-outline-success btn-sm btn-change-pw" 
-                                    data-id="{{ $user->id }}" 
-                                    data-name="{{ $user->username }}">
-                                เปลี่ยนรหัสผ่าน
-                            </button>
-                        </td>
-                    </tr>
-                    @endforeach
-                </tbody>
-            </table>
-        </div>
-
     </div>
 
-<!-- ================= MODAL (อยู่นอก container) ================= -->
+   
     <div class="modal fade" id="passwordModal" tabindex="-1" aria-hidden="true">
         <div class="modal-dialog modal-dialog-centered">
             <div class="modal-content">
@@ -148,15 +213,29 @@
                     <input type="hidden" id="modal_user_id">
                     
                     <div class="modal-header">
-                        <h5 class="modal-title">เปลี่ยนรหัสผ่าน: <span id="modal_user_name"></span></h5>
+                        <p class="text-success fw-bold">เปลี่ยนรหัสผ่านของ: <span id="modal_org_name"></span></p>
                         <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
                     </div>
                     <div class="modal-body">
                         <div class="alert alert-danger d-none" id="errorBox">
                         </div>
 
-                        <div class="col-12 form-item">
-                            <label class="form-label">ตั้งรหัสผ่านใหม่</label>
+
+                        <div class="col-12 form-item mb-3">
+                            <label class="form-label">Username</label>
+                            <div class="">
+                                <input type="text"
+                                    name="username"
+                                    class="form-control"
+                                    id="inputUsername"
+                                    required autocomplete="off">
+                            </div>
+                        </div>
+
+                      
+
+                        <div class="col-12 form-item mb-3">
+                            <label class="form-label">New Password</label>
                             <div class="password-wrapper">
                                 <input type="password"
                                     name="password"
@@ -171,8 +250,10 @@
                             </div>
                         </div>
 
+                        <hr class="my-4 opacity-75">
+
                         <div class="col-12 form-item">
-                            <label for="yourPassword" class="form-label">ยืนยันรหัสผ่านใหม่</label>
+                            <label for="yourPassword" class="form-label">Confirm Password</label>
                             <div class="form-item">
                                 <div class="password-wrapper">
                                     <input type="password" name="password_confirmation" class="form-control" id="confirmPassword"
@@ -188,19 +269,46 @@
 
                     </div>
 
-                    <div class="modal-footer">
-                        <button type="submit" class="btn btn-primary">บันทึกการเปลี่ยนแปลง</button>
+                    {{-- <div class="modal-footer">
+                        <button type="submit" class="btn btn-primary">บันทึกการเปลี่ยนแปลง Username และ Password</button>
+                    </div> --}}
+
+                    <div class="modal-footer border-0 px-4 pb-4">
+                        <button type="submit" class="btn btn-success btn-save-change w-100 shadow-sm">
+                            <i class="fas fa-save me-2"></i> บันทึกการเปลี่ยนแปลงข้อมูล
+                        </button>
                     </div>
 
                 </form>
             </div>
         </div>
     </div>
-<!-- ============================================================ -->
+  
 
     <!-- Bootstrap 5 JS -->
-    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+    
     <script src="https://code.jquery.com/jquery-3.7.1.min.js"></script>
+
+    <script src="https://cdn.datatables.net/1.13.6/js/jquery.dataTables.min.js"></script>
+    <script src="https://cdn.datatables.net/1.13.6/js/dataTables.bootstrap5.min.js"></script>
+
+    <script>
+        $(document).ready(function() {
+            $('#userTable').DataTable({
+                "language": {
+                    "search": "", // ลบคำว่า "Search:" ออกเพื่อให้ดูสะอาด
+                    "searchPlaceholder": "ค้นหาข้อมูลที่นี่...",
+                    "lengthMenu": "_MENU_ รายการต่อหน้า",
+                    "url": "//cdn.datatables.net/plug-ins/1.13.6/i18n/th.json" // โหลดภาษาไทยอัตโนมัติ
+                },
+                "pageLength": 50,
+                "order": [[0, 'desc']],
+                "dom": '<"d-flex flex-row-reverse justify-content-between align-items-center mb-4"lf>rt<"d-flex justify-content-between align-items-center mt-4"ip>',
+                
+            });
+        });
+    </script>
+
     <script>
     
         document.addEventListener('DOMContentLoaded', function () {
@@ -252,23 +360,28 @@
 
         });
 
+    </script>
+
+    <script>
+
         $(document).ready(function() {
             // 1. เมื่อกดปุ่มเปลี่ยนรหัสผ่าน
             $('.btn-change-pw').on('click', function() {
 
-                $('#successMessage').hide()
-                $('#errorMessage').hide()
-                
+                // $('#ajaxPwForm')[0].reset();
+                $('#errorBox').addClass('d-none').html('');
+                $('#successMessage').hide();
+                $('#errorMessage').hide();
+
                 let id = $(this).data('id');
-                let name = $(this).data('name');
+                let userName = $(this).data('name');
+                let orgName = $(this).data('org');
+                
 
                 // เซ็ตค่าลงใน Modal
                 $('#modal_user_id').val(id);
-                $('#modal_user_name').text(name);
-                
-                // ล้างค่าเก่าในฟอร์ม (ถ้ามี)
-                $('#errorBox').addClass('d-none').html('');
-                $('#ajaxPwForm')[0].reset();
+                $('#inputUsername').val(userName);
+                $('#modal_org_name').text(orgName);
 
                 // เปิด Modal
                 $('#passwordModal').modal('show');
@@ -294,6 +407,7 @@
                     method: 'POST',
                     data: {
                         _token: '{{ csrf_token() }}',
+                        username: $('#inputUsername').val(),
                         password: $('#password').val(),
                         password_confirmation: $('#confirmPassword').val()
                     },
@@ -308,6 +422,10 @@
                             .text(res.message)
                             .fadeIn();
                         form.trigger('reset');
+
+                        setTimeout(function() {
+                            window.location.reload();
+                        }, 2000);
                         
                     },
                     error: function (xhr) {
@@ -339,5 +457,5 @@
         });
 
     </script>  
-</body>
-</html>
+
+@endsection

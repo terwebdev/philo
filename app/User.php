@@ -43,4 +43,11 @@ class User extends Authenticatable
     }
 
 
+    public function branch()
+    {
+        // เปลี่ยนจาก return $this->hasMany(...) เป็น belongsTo
+        return $this->belongsTo(Branch::class, 'id'); 
+    }
+
+
 }

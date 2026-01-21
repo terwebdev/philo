@@ -284,10 +284,12 @@
 
         /* การตั้งค่า Responsive สำหรับ Container */
         .chart-container {
-            position: relative;
             width: 100%;
-            /* กำหนดความสูงให้เหมาะสมทั้งมือถือและคอมพิวเตอร์ */
             height: 500px; 
+            margin-bottom: 14rem;
+            text-align: center;
+            font-size: 2rem;
+            font-weight: 900;
         }
 
         /* Filter Styles */

@@ -28,18 +28,16 @@ class LoginController extends Controller
      */
     protected $redirectTo = '/report';
 
-    protected function authenticated(Request $request, $user)
-    {
-        if ( $user->level_id == 5 ) { // 5 = Admin
-            return redirect()->route('admin.users');
-        } elseif ( $user->level_id == 4 ) {
-            return redirect()->route('report.level4');
-        } else {
-            return redirect()->intended('/report'); // สำหรับ User ทั่วไป
-        }
-
-        
-    }
+    // protected function authenticated(Request $request, $user)
+    // {
+    //     if ( $user->level_id == 5 ) { // 5 = Admin
+    //         return redirect()->route('admin.users');
+    //     } elseif ( $user->level_id == 4 ) {
+    //         return redirect()->route('report.level4');
+    //     } else {
+    //         return redirect()->intended('/report'); // สำหรับ User ทั่วไป
+    //     }
+    // }
 
    
    

@@ -2,7 +2,7 @@
 <header id="header" class="header fixed-top d-flex align-items-center">
 
     <div class="d-flex align-items-center justify-content-between">
-        <a href="{{ route('dashboard') }}" class="logo d-flex align-items-center">
+        <a href="{{ route('report') }}" class="logo d-flex align-items-center">
             <img src="{{ asset('images/dashboard-logo.png') }}">
         </a>
     </div>
@@ -31,17 +31,7 @@
                     <a class="nav-link nav-profile d-flex align-items-center pe-0" href="#" data-bs-toggle="dropdown">
                         <span class="d-none d-md-block dropdown-toggle ps-2">{{ Auth::user()->username }}</span>
                     </a>
-                    <div class="d-block d-sm-none">
-                        <a class="dropdown-item d-flex align-items-center" href="{{ route('logout') }}" 
-                            onclick="
-                            event.preventDefault();
-                            document.getElementById('logout-form').submit();">
-                            <span>Sign Out</span>
-                            <form id="logout-form" action="{{ route('logout') }}" method="POST" style="display: none;">
-                                {{ csrf_field() }}
-                            </form>
-                        </a>
-                    </div>
+                   
                     <!-- End Profile Iamge Icon -->
 
                     <ul class="dropdown-menu dropdown-menu-end dropdown-menu-arrow profile">
@@ -51,6 +41,28 @@
                                 {{ Auth::user()->username }}
                             </h6>
                         </li>
+                        
+                        <li>
+                            <hr class="dropdown-divider">
+                        </li>
+
+                        @if ( $info['userLevel'] == 5 )
+                            <li>
+                                <a class="dropdown-item" href="{{ route('admin.users') }}">
+                                    Users Management
+                                </a>
+                            </li>
+                            <li>
+                                <hr class="dropdown-divider">
+                            </li>
+                        @endif
+
+                        <li>
+                            <a class="dropdown-item" href="{{ route('report') }}">
+                               Report
+                            </a>
+                        </li>
+
                         <li>
                             <hr class="dropdown-divider">
                         </li>

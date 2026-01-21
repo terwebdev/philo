@@ -35,7 +35,7 @@
     async function loadChartData() {
 
         try {
-            // const response = await fetch('/api/chart/4');
+           
             const response = await fetch(`${window.Laravel.baseUrl}/api/chart/4`);
             const data = await response.json();
             

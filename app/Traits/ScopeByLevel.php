@@ -42,10 +42,11 @@ trait ScopeByLevel
 
             if ($branchId) {
 
-                $regionId = Branch::where('id', $branchId)->value('region_id');
-                // $branchIds = Branch::where('region_id', $regionId)->where('level_id','<>', 3)->pluck('id')->all();
-                $branchIds = Branch::where('region_id', $regionId)->whereIn('level_id',[2,3])->pluck('id')->all();
-                $query->whereIn('id', $branchIds);
+                // $regionId = Branch::where('id', $branchId)->value('region_id');
+                // $branchIds = Branch::where('region_id', $regionId)->whereIn('level_id',[2,3])->pluck('id')->all();
+                // $query->whereIn('id', $branchIds);
+
+                $query->where('id', $branchId);
 
             } else {
 
